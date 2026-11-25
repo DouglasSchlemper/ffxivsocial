@@ -1,0 +1,13 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <Author>DouglasSchlemper</Author>
+    <Name>FFXIV Social</Name>
+    <Punchline>Um oi e um tchau diferentes, quando você quiser.</Punchline>
+    <Description>Frases editáveis de saudação e despedida no chat de grupo, acionadas por comandos e macros. Sem envio automático.</Description>
+    <RepoUrl>https://github.com/DouglasSchlemper/ffxivsocial</RepoUrl>
+    <Tags>chat;social;greetings;party</Tags>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>
