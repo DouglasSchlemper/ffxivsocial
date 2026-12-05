@@ -16,14 +16,14 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
-      - name: Check core behavior without sending chat
-        run: bash scripts/test.sh
       - name: Download Dalamud references
         shell: bash
         run: |
           curl --fail --location --retry 3 https://goatcorp.github.io/dalamud-distrib/latest.zip -o "$RUNNER_TEMP/dalamud.zip"
           unzip -q "$RUNNER_TEMP/dalamud.zip" -d "$RUNNER_TEMP/dalamud"
           echo "DALAMUD_HOME=$RUNNER_TEMP/dalamud" >> "$GITHUB_ENV"
+      - name: Check core behavior and configuration persistence without sending chat
+        run: bash scripts/test.sh
       - name: Build plugin and package
         run: bash scripts/build.sh
       - uses: actions/upload-artifact@v4

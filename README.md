@@ -73,9 +73,13 @@ Os scripts procuram `dotnet` no PATH e, se necessário, na instalação local em
 
 `DALAMUD_HOME` pode apontar para outra instalação do Dalamud. Por padrão, o build procura a versão indicada por `~/.xlcore/dalamud/Hooks/dev`, o padrão oficial do SDK no Linux.
 
-A saída é `artifacts/FFXIVSocial-0.1.0.0.zip`, contendo DLL e manifest. O workflow do GitHub também executa os testes, compila e disponibiliza o ZIP como artefato da execução em **Actions**, inclusive em repositórios privados.
+A saída é `artifacts/FFXIVSocial-0.1.0.1.zip`, contendo DLL e manifest. O workflow do GitHub também executa os testes, compila e disponibiliza o ZIP como artefato da execução em **Actions**, inclusive em repositórios privados.
 
-Os testes executam a lógica de validação, sorteio e cooldown sem abrir o jogo ou enviar chat. Compilar não comprova a integração nativa: carregar a interface e enviar no `/p` ainda precisam de verificação dentro do FFXIV. Atualizações do jogo/Dalamud podem exigir recompilação ou ajustes.
+Os testes executam a lógica de validação, sorteio e cooldown sem abrir o jogo ou enviar chat. Também salvam a configuração em arquivo e a carregam repetidamente com o mesmo leitor JSON usado pelo Dalamud, verificando frases personalizadas e listas vazias. Por isso, os testes precisam das bibliotecas do Dalamud, como o build. Compilar não comprova a integração nativa: carregar a interface e enviar no `/p` ainda precisam de verificação dentro do FFXIV. Atualizações do jogo/Dalamud podem exigir recompilação ou ajustes.
+
+### Correção 0.1.0.1
+
+Corrige o retorno das frases de exemplo ao recarregar o plugin ou reiniciar o jogo. Listas salvas substituem as listas iniciais, em vez de serem acrescentadas a elas. Isso inclui listas vazias. Frases de exemplo que já tenham sido gravadas em versões anteriores podem ser removidas uma última vez pelo editor e salvas; a correção não apaga frases automaticamente.
 
 ## Estrutura
 

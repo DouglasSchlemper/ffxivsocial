@@ -4,8 +4,13 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <DalamudReferences Condition="'$(DALAMUD_HOME)' != ''">$(DALAMUD_HOME)</DalamudReferences>
+    <DalamudReferences Condition="'$(DalamudReferences)' == ''">$(HOME)/.xlcore/dalamud/Hooks/dev</DalamudReferences>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../FFXIVSocial/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+    <Compile Include="../FFXIVSocial/Configuration.cs" Link="Configuration.cs" />
+    <Reference Include="Dalamud" HintPath="$(DalamudReferences)/Dalamud.dll" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(DalamudReferences)/Newtonsoft.Json.dll" />
   </ItemGroup>
 </Project>
